@@ -9,6 +9,7 @@ import { Login } from './components/Login';
 import { ComboInput, NeighborhoodInput, phoneDigits, phoneOk } from './components/fields';
 import { Composer, IconGear, IconMenu, IconPhone, IconPlus, IconX } from './components/ui';
 import { CITIES } from './lib/options';
+import { Mascot, MASCOT_HEAD, type Mood } from './components/Mascot';
 
 const idFromHash = () => {
   const m = location.hash.match(/^#\/p\/(\d+)/);
@@ -21,14 +22,11 @@ export const formatPhone = (e164: string) => {
   return d.length === 11 ? `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}` : d.length === 10 ? `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}` : e164;
 };
 
-/** Ícone provisório: fio enrolado que vira linha reta com um ponto (o logo ainda vai mudar). */
+/** Logo: o rosto do mascote num círculo azul céu. */
 export function BrandMark({ size = 30 }: { size?: number }) {
   return (
     <span className="brand-mark" style={{ width: size, height: size }} aria-hidden="true">
-      <svg width={size * 0.7} height={size * 0.7} viewBox="0 0 48 48" fill="none">
-        <path d="M7 31c0-11 14-15 16-7 2 8-10 9-8 1 2-7 12-9 26-9" stroke="#0E1626" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
-        <circle cx="41" cy="16" r="3.6" fill="#0E1626" />
-      </svg>
+      <img src={MASCOT_HEAD} alt="" width={size} height={size} />
     </span>
   );
 }
@@ -51,6 +49,7 @@ function ClientApp() {
   const [settings, setSettings] = useState<SettingsData | null>(null);
   const [auth, setAuth] = useState<'checking' | 'out' | 'in'>('checking');
   const [panel, setPanel] = useState<'settings' | 'login' | null>(null);
+  const [mood, setMood] = useState<Mood>('parado');
   const currentRef = useRef(currentId);
   currentRef.current = currentId;
 
@@ -355,8 +354,10 @@ function ClientApp() {
               me={settings!}
               onLoggedIn={afterLogin}
               onError={showError}
+              onMood={setMood}
             />
           ) : null}
+          <Mascot place={currentId == null ? 'canto' : 'topo'} mood={currentId == null ? 'parado' : detail ? mood : waiting ? 'digitando' : 'parado'} />
         </main>
       </div>
 
