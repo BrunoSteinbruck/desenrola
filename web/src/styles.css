@@ -79,8 +79,15 @@ a { color: var(--blue); }
   box-shadow: none;
 }
 .brand { display: inline-flex; align-items: center; gap: 9px; padding: 4px 10px 14px; font-family: var(--font-head); font-size: 21px; font-weight: 800; letter-spacing: -0.03em; color: var(--navy); }
-.brand-mark { width: 30px; height: 30px; border-radius: 50%; background: var(--sky); display: inline-flex; align-items: center; justify-content: center; flex: none; overflow: hidden; }
-.brand-mark img { display: block; width: 100%; height: 100%; transform: translateY(6%) scale(1.04); }
+/* o peito fica dentro do círculo; da metade dele pra cima, a cabeça sai pra fora */
+.brand-mark { --s: 30px; position: relative; width: var(--s); height: var(--s); flex: none; border-radius: 50%; background: var(--sky); }
+.brand-mark img {
+  position: absolute; bottom: 0; left: 50%; width: calc(var(--s) * 1.18); height: auto; transform: translateX(-46%);
+  -webkit-mask: linear-gradient(#000, #000) top / 100% calc(100% - var(--s) / 2) no-repeat,
+    radial-gradient(circle calc(var(--s) / 2) at 46% calc(100% - var(--s) / 2), #000 97%, transparent 100%);
+  mask: linear-gradient(#000, #000) top / 100% calc(100% - var(--s) / 2) no-repeat,
+    radial-gradient(circle calc(var(--s) / 2) at 46% calc(100% - var(--s) / 2), #000 97%, transparent 100%);
+}
 .nav-item {
   display: flex; align-items: center; gap: 10px; width: 100%; min-height: 40px; padding: 0 10px;
   border: 0; border-radius: 12px; background: transparent; font-size: 14px; text-align: left; color: var(--ink);
@@ -125,7 +132,7 @@ a { color: var(--blue); }
 }
 
 /* Conversa */
-.convo-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px 6px; min-height: 78px; }
+.convo-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px 6px; min-height: 84px; }
 /* o meio do topo é do mascote */
 .convo-head h1 { max-width: calc(50% - 60px); margin: 0; font-family: var(--font-head); font-size: 18px; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .convo-head .status { font-family: var(--font-mono); font-weight: 500; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
@@ -440,40 +447,22 @@ textarea.ob-input { height: auto; padding: 9px 12px; }
 .pro-check { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--sky-soft); color: var(--blue); }
 
 /* Mascote: no canto da tela inicial, aparecendo de baixo; na conversa, pequeno no topo, no meio.
-   Os dois lugares usam left/top/width, então a troca de um pro outro anda em vez de pular. */
+   Os dois lugares usam left/top/width, então a troca de um pro outro anda em vez de pular.
+   O movimento do boneco é desenhado no canvas (mascotRig.ts). */
 .mascot {
   position: absolute; z-index: 2; pointer-events: none; user-select: none;
   left: var(--m-left); top: var(--m-top); width: var(--m-w);
   transition: left 0.75s cubic-bezier(0.34, 1.2, 0.5, 1), top 0.75s cubic-bezier(0.34, 1.2, 0.5, 1), width 0.75s cubic-bezier(0.34, 1.2, 0.5, 1);
 }
-.mascot.canto { --m-w: 230px; --m-left: calc(100% - 252px); --m-top: calc(100% - 186px); }
-.mascot.topo { --m-w: 76px; --m-left: calc(50% - 38px); --m-top: 4px; }
-.mascot img { display: block; width: 100%; height: auto; -webkit-user-drag: none; }
-
-/* parado: respira, balança de leve e de vez em quando acena com a cabeça */
-.m-sway { transform-origin: 50% 100%; animation: m-sway 7s ease-in-out infinite; }
-.m-breathe { transform-origin: 50% 100%; animation: m-breathe 3.6s ease-in-out infinite; }
-.m-nod { transform-origin: 50% 70%; animation: m-nod 9s ease-in-out infinite; }
-@keyframes m-sway { 0%, 100% { transform: rotate(-1.2deg); } 50% { transform: rotate(1.2deg); } }
-@keyframes m-breathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.01, 1.022); } }
-@keyframes m-nod { 0%, 82%, 100% { transform: none; } 86% { transform: translateY(1.5%) rotate(2.5deg); } 90% { transform: translateY(0) rotate(-1deg); } 94% { transform: none; } }
-/* digitando: o corpo acompanha, mais ligeiro */
-.mascot.digitando .m-breathe { animation-duration: 1.4s; }
-
-/* sinal do lado enquanto não houver desenho dele com o celular */
-.m-badge { position: absolute; right: -10px; top: 8%; display: inline-flex; align-items: center; justify-content: center; gap: 3px; height: 24px; min-width: 24px; padding: 0 7px; border-radius: 999px; background: var(--navy); color: #fff; box-shadow: 0 4px 10px rgba(14, 22, 38, 0.18); }
-.m-badge svg { width: 14px; height: 14px; }
-.m-badge.ring { padding: 0; animation: m-ring 1.4s ease-in-out infinite; }
-.m-badge.dots i { width: 4px; height: 4px; border-radius: 50%; background: #fff; animation: blink 1.2s infinite ease-in-out; }
-.m-badge.dots i:nth-child(2) { animation-delay: 0.15s; }
-.m-badge.dots i:nth-child(3) { animation-delay: 0.3s; }
-@keyframes m-ring { 0%, 50%, 100% { transform: rotate(0); } 10%, 30% { transform: rotate(-14deg); } 20%, 40% { transform: rotate(14deg); } }
+.mascot.canto { --m-w: 236px; --m-left: calc(100% - 250px); --m-top: calc(100% - 214px); }
+.mascot.topo { --m-w: 80px; --m-left: calc(50% - 40px); --m-top: 0px; }
+.mascot canvas { display: block; width: 100%; height: auto; }
 
 @media (max-width: 760px) {
-  .mascot.canto { --m-w: 150px; --m-left: calc(100% - 158px); --m-top: calc(100% - 122px); }
-  .mascot.topo { --m-w: 58px; --m-left: calc(50% - 29px); --m-top: 6px; }
+  .mascot.canto { --m-w: 156px; --m-left: calc(100% - 160px); --m-top: calc(100% - 140px); }
+  .mascot.topo { --m-w: 60px; --m-left: calc(50% - 30px); --m-top: 4px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .mascot { transition: none; }
-  .m-sway, .m-breathe, .m-nod, .m-badge.ring, .m-badge.dots i { animation: none; }
 }
+

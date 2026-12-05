@@ -9,7 +9,7 @@ import { Login } from './components/Login';
 import { ComboInput, NeighborhoodInput, phoneDigits, phoneOk } from './components/fields';
 import { Composer, IconGear, IconMenu, IconPhone, IconPlus, IconX } from './components/ui';
 import { CITIES } from './lib/options';
-import { Mascot, MASCOT_HEAD, type Mood } from './components/Mascot';
+import { Mascot, MASCOT_BUST, type Mood } from './components/Mascot';
 
 const idFromHash = () => {
   const m = location.hash.match(/^#\/p\/(\d+)/);
@@ -22,11 +22,11 @@ export const formatPhone = (e164: string) => {
   return d.length === 11 ? `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}` : d.length === 10 ? `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}` : e164;
 };
 
-/** Logo: o rosto do mascote num círculo azul céu. */
+/** Logo: o mascote do peito pra cima, com a cabeça saindo pra fora do círculo azul céu. */
 export function BrandMark({ size = 30 }: { size?: number }) {
   return (
-    <span className="brand-mark" style={{ width: size, height: size }} aria-hidden="true">
-      <img src={MASCOT_HEAD} alt="" width={size} height={size} />
+    <span className="brand-mark" style={{ '--s': `${size}px` } as React.CSSProperties} aria-hidden="true">
+      <img src={MASCOT_BUST} alt="" />
     </span>
   );
 }

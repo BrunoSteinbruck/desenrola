@@ -1,67 +1,47 @@
-import { useEffect, useState } from 'react';
-import { IconPhone } from './ui';
+import { useEffect, useRef } from 'react';
+import { loadParts, MascotRig, RIG, type Mood } from './mascotRig';
 
-export type Mood = 'parado' | 'ligando' | 'digitando';
+export type { Mood };
+
+const files = import.meta.glob<string>('../assets/mascote/busto.webp', { eager: true, import: 'default' });
+export const MASCOT_BUST = files['../assets/mascote/busto.webp'];
+
+/** Resolução interna do desenho: basta pro tamanho do canto em tela de alta densidade. */
+const W = 490;
+const H = Math.round((W * RIG.view.h) / RIG.view.w);
 
 /**
- * Quadros do mascote em web/src/assets/mascote. Basta soltar os arquivos na pasta:
- * - parado.webp: a pose de sempre;
- * - ligando-1.webp, ligando-2.webp…: tirando o celular do bolso até estar falando (toca uma vez e fica no último);
- * - digitando-1.webp, digitando-2.webp…: mexendo no celular (repete).
- * Enquanto não houver quadros de um estado, ele fica na pose de sempre com um sinal pequeno do lado.
+ * O veinho em recorte, animado por molas (mascotRig.ts). Fica no canto da tela inicial; quando a
+ * conversa começa, sobe pro topo, no meio. Parado ele respira, olha em volta e balança o martelo;
+ * procurando profissional, guarda o martelo e liga; escrevendo, mexe no celular.
  */
-const files = import.meta.glob<string>('../assets/mascote/*.{webp,png}', { eager: true, import: 'default' });
-const frames = (prefix: string) =>
-  Object.entries(files)
-    .filter(([path]) => new RegExp(`/${prefix}(-\\d+)?\\.(webp|png)$`).test(path))
-    .sort(([a], [b]) => a.localeCompare(b, undefined, { numeric: true }))
-    .map(([, url]) => url);
-
-const FRAMES: Record<Mood, string[]> = { parado: frames('parado'), ligando: frames('ligando'), digitando: frames('digitando') };
-const STEP_MS: Record<Mood, number> = { parado: 0, ligando: 550, digitando: 380 };
-export const MASCOT_HEAD = files['../assets/mascote/cabeca.webp'];
-
-/** Fica no canto da tela inicial; quando a conversa começa, sobe pro topo, no meio. */
 export function Mascot({ place, mood }: { place: 'canto' | 'topo'; mood: Mood }) {
-  const own = FRAMES[mood];
-  const list = own.length ? own : FRAMES.parado;
-  const [i, setI] = useState(0);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const rig = useRef<MascotRig | null>(null);
+  const moodRef = useRef(mood);
+  moodRef.current = mood;
 
   useEffect(() => {
-    setI(0);
-    if (own.length < 2) return;
-    const t = setInterval(
-      // ligando toca uma vez e para no último quadro (celular na orelha); digitando repete
-      () => setI((n) => (mood === 'ligando' ? Math.min(n + 1, own.length - 1) : (n + 1) % own.length)),
-      STEP_MS[mood],
-    );
-    return () => clearInterval(t);
-  }, [mood, own.length]);
-
-  // carrega todos os quadros de uma vez: trocar de estado não pisca
-  useEffect(() => {
-    for (const url of [...FRAMES.ligando, ...FRAMES.digitando]) new Image().src = url;
+    let alive = true;
+    void loadParts().then((img) => {
+      if (!alive || !canvas.current) return;
+      const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      rig.current = new MascotRig(canvas.current, img, calm);
+      rig.current.setMood(moodRef.current);
+      rig.current.start();
+    });
+    return () => {
+      alive = false;
+      rig.current?.stop();
+      rig.current = null;
+    };
   }, []);
 
+  useEffect(() => rig.current?.setMood(mood), [mood]);
+
   return (
-    <div className={`mascot ${place} ${mood}`} aria-hidden="true">
-      <div className="m-sway">
-        <div className="m-breathe">
-          <img className="m-nod" src={list[Math.min(i, list.length - 1)]} alt="" draggable={false} />
-        </div>
-      </div>
-      {!own.length && mood === 'ligando' && (
-        <span className="m-badge ring">
-          <IconPhone />
-        </span>
-      )}
-      {!own.length && mood === 'digitando' && (
-        <span className="m-badge dots">
-          <i />
-          <i />
-          <i />
-        </span>
-      )}
+    <div className={`mascot ${place}`} aria-hidden="true">
+      <canvas ref={canvas} width={W} height={H} />
     </div>
   );
 }
