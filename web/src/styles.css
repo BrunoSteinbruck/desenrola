@@ -133,8 +133,7 @@ a { color: var(--blue); }
 
 /* Conversa */
 .convo-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px 6px; min-height: 84px; }
-/* o meio do topo é do mascote */
-.convo-head h1 { max-width: calc(50% - 60px); margin: 0; font-family: var(--font-head); font-size: 18px; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.convo-head h1 { min-width: 0; margin: 0; font-family: var(--font-head); font-size: 18px; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .convo-head .status { font-family: var(--font-mono); font-weight: 500; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
 .scroll { flex: 1 1 auto; overflow-y: auto; padding: 16px 24px 24px; min-height: 0; }
 .thread { width: 100%; max-width: 680px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; font-size: 15px; line-height: 1.6; }
@@ -445,24 +444,4 @@ textarea.ob-input { height: auto; padding: 9px 12px; }
 .pro .ob-box { max-width: 480px; }
 .pro-done { align-items: flex-start; }
 .pro-check { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--sky-soft); color: var(--blue); }
-
-/* Mascote: no canto da tela inicial, aparecendo de baixo; na conversa, pequeno no topo, no meio.
-   Os dois lugares usam left/top/width, então a troca de um pro outro anda em vez de pular.
-   O movimento do boneco é desenhado no canvas (mascotRig.ts). */
-.mascot {
-  position: absolute; z-index: 2; pointer-events: none; user-select: none;
-  left: var(--m-left); top: var(--m-top); width: var(--m-w);
-  transition: left 0.75s cubic-bezier(0.34, 1.2, 0.5, 1), top 0.75s cubic-bezier(0.34, 1.2, 0.5, 1), width 0.75s cubic-bezier(0.34, 1.2, 0.5, 1);
-}
-.mascot.canto { --m-w: 236px; --m-left: calc(100% - 250px); --m-top: calc(100% - 214px); }
-.mascot.topo { --m-w: 80px; --m-left: calc(50% - 40px); --m-top: 0px; }
-.mascot canvas { display: block; width: 100%; height: auto; }
-
-@media (max-width: 760px) {
-  .mascot.canto { --m-w: 156px; --m-left: calc(100% - 160px); --m-top: calc(100% - 140px); }
-  .mascot.topo { --m-w: 60px; --m-left: calc(50% - 30px); --m-top: 4px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .mascot { transition: none; }
-}
 

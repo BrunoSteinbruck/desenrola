@@ -63,8 +63,7 @@ A tela principal (home, conversa e barra lateral do cliente) segue como descrito
 
 Decidido pelo Bruno em 2026-12-05: o mascote é o senhor de barba branca, boné e camisa polo marinho, com martelo e cinto de ferramentas (desenho dele, em `web/src/assets/mascote/`).
 - **Logo:** ele do peito pra cima, com o peito dentro do círculo azul céu e a cabeça saindo por cima (quebrando a moldura), ao lado de "desenrola" em Inter Tight 800. A aba do navegador usa só o rosto.
-- **Na tela:** aparece de baixo, no canto direito da tela inicial. Quando a pessoa manda a primeira mensagem, sobe pro topo da conversa, no meio (como o Muse).
-- **Como ele se mexe:** é um boneco em recorte (peças em `web/src/assets/mascote/pecas/`, geradas no ChatGPT a partir do desenho), montado e animado por molas em `web/src/components/mascotRig.ts`. Parado, respira, balança, olha em volta, balança o martelo e de vez em quando dá uma risadinha. Procurando profissionais, guarda o martelo no cinto, pega o celular e liga, falando. Escrevendo resposta, mexe no celular com o polegar. Martelo e celular ficam no cinto: toda troca é a mão descendo por fora, nunca cruzando o rosto.
+- **Sem boneco animado:** ele aparece só no logo e na aba do navegador. As tentativas de animação (quadros, recorte em peças, 3D, Rive) foram recusadas e apagadas em 2026-12-06.
 - O amarelo das ferramentas dele é exceção à regra de não usar amarelo: fica só no desenho, nunca na interface.
 
 ## Direções descartadas (pra não voltar a elas)

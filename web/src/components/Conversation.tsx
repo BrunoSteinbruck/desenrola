@@ -2,7 +2,6 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { api, STATUS_LABEL, type Card, type Message, type RequestDetail, type Settings } from '../api';
 import { CardView } from './Cards';
 import { Composer } from './ui';
-import type { Mood } from './Mascot';
 
 export function Conversation({
   detail,
@@ -11,7 +10,6 @@ export function Conversation({
   me,
   onLoggedIn,
   onError,
-  onMood,
 }: {
   detail: RequestDetail;
   streaming: Message | null;
@@ -19,7 +17,6 @@ export function Conversation({
   onLoggedIn: (me: Settings) => void;
   waiting: boolean;
   onError: (m: string) => void;
-  onMood: (m: Mood) => void;
 }) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const { request, messages: all } = detail;
@@ -68,15 +65,6 @@ export function Conversation({
       : waiting || (last?.role === 'user' && !closed)
         ? 'Pensando'
         : null;
-
-  // o mascote do topo: liga pros profissionais enquanto procura (ou enquanto a lista e o aviso de que
-  // chamou ainda vão aparecer), mexe no celular enquanto escreve
-  const SEARCH_CARDS: Card['kind'][] = ['providers', 'suggestions', 'progress'];
-  const searching =
-    request.status === 'buscando' ||
-    all.some((m, i) => (i >= shown || m.id === heldCard) && !!m.card && SEARCH_CARDS.includes(m.card.kind));
-  const mood: Mood = searching ? 'ligando' : streaming || activity === 'Pensando' ? 'digitando' : 'parado';
-  useEffect(() => onMood(mood), [mood, onMood]);
 
   return (
     <>
