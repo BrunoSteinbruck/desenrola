@@ -63,7 +63,7 @@ A tela principal (home, conversa e barra lateral do cliente) segue como descrito
 
 Decidido pelo Bruno em 2026-12-05: o mascote é o senhor de barba branca, boné e camisa polo marinho, com martelo e cinto de ferramentas (desenho dele, em `web/src/assets/mascote/`).
 - **Logo:** ele do peito pra cima, com o peito dentro do círculo azul céu e a cabeça saindo por cima (quebrando a moldura), ao lado de "desenrola" em Inter Tight 800. A aba do navegador usa só o rosto.
-- **Sem boneco animado:** ele aparece só no logo e na aba do navegador. As tentativas de animação (quadros, recorte em peças, 3D, Rive) foram recusadas e apagadas em 2026-12-06.
+- **Na tela:** em vídeo (feito no Muse a partir do desenho, em `web/src/assets/mascote/video/`). Parado no canto da tela inicial; na conversa, pequeno no topo, no meio. Escrevendo resposta, trabalha no notebook; procurando profissionais, larga o martelo e liga; serviço fechado, comemora com a estrela. O fundo branco do vídeo some com `mix-blend-mode: multiply`. As tentativas de animar em código (quadros, recorte em peças, 3D, Rive) foram recusadas.
 - O amarelo das ferramentas dele é exceção à regra de não usar amarelo: fica só no desenho, nunca na interface.
 
 ## Direções descartadas (pra não voltar a elas)

@@ -10,6 +10,7 @@ import { ComboInput, NeighborhoodInput, phoneDigits, phoneOk } from './component
 import { Composer, IconGear, IconMenu, IconPhone, IconPlus, IconX } from './components/ui';
 import { CITIES } from './lib/options';
 import MASCOT_BUST from './assets/mascote/busto.webp';
+import { Mascot, type Mood } from './components/Mascot';
 
 const idFromHash = () => {
   const m = location.hash.match(/^#\/p\/(\d+)/);
@@ -49,6 +50,7 @@ function ClientApp() {
   const [settings, setSettings] = useState<SettingsData | null>(null);
   const [auth, setAuth] = useState<'checking' | 'out' | 'in'>('checking');
   const [panel, setPanel] = useState<'settings' | 'login' | null>(null);
+  const [mood, setMood] = useState<Mood>('parado');
   const currentRef = useRef(currentId);
   currentRef.current = currentId;
 
@@ -353,8 +355,10 @@ function ClientApp() {
               me={settings!}
               onLoggedIn={afterLogin}
               onError={showError}
+              onMood={setMood}
             />
           ) : null}
+          <Mascot place={currentId == null ? 'canto' : 'topo'} mood={currentId == null ? 'parado' : detail ? mood : waiting ? 'digitando' : 'parado'} />
         </main>
       </div>
 
